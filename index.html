@@ -5,233 +5,351 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>smpdartworks | SMPD — طراحی، برنامه‌نویسی و آموزش</title>
 <meta name="description" content="smpdartworks (SMPD): طراحی و ادیت عکس و فیلم، فتوشاپ، برنامه‌نویسی موبایل و ویندوز، انیمیشن، AI، موسیقی و پادکست، ادمینی و آموزش خصوصی در قم و کاشان." />
+<meta name="theme-color" content="#28E0C0" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="smpdartworks" />
+<meta property="og:title" content="smpdartworks | SMPD — طراحی، برنامه‌نویسی و آموزش" />
+<meta property="og:description" content="طراحی و ادیت، برنامه‌نویسی موبایل و ویندوز، انیمیشن، AI، موسیقی، ادمینی و آموزش خصوصی در قم و کاشان." />
+<meta property="og:image" content="https://vqu5w3ge.qwenwork.page/assets/footer-banner.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="smpdartworks | SMPD" />
+<meta name="twitter:description" content="یک نفر، هر چیزی که پروژه‌ات لازم دارد: طراحی، برنامه‌نویسی، انیمیشن، AI و آموزش." />
+<meta name="twitter:image" content="https://vqu5w3ge.qwenwork.page/assets/footer-banner.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
-  :root{
-    --maxw:1180px;
-    --ease:cubic-bezier(.22,1,.36,1);
-    --r:18px;
-  }
-  /* surfaces by scheme */
+  :root{ --maxw:1180px; --ease:cubic-bezier(.22,1,.36,1); --r:18px; }
   [data-scheme="night"]{
-    --bg:#0A0E1B; --bg-2:#0E1526; --surface:#141C31; --surface-2:#1B2540;
-    --line:rgba(255,255,255,.09); --text:#F4F7FD; --muted:#9AA8C6;
+    --bg:#070B16; --bg-2:#0B1120; --surface:#121A2E; --surface-2:#182138;
+    --line:rgba(255,255,255,.10); --text:#F4F7FD; --muted:#93A2C4;
+    --glow:.55; --meshA:.30; --meshB:.24;
   }
   [data-scheme="day"]{
-    --bg:#F3F6FC; --bg-2:#E7EDF7; --surface:#FFFFFF; --surface-2:#EEF2FA;
-    --line:rgba(15,25,50,.10); --text:#0E1730; --muted:#566179;
+    --bg:#F1F5FC; --bg-2:#E6EDF8; --surface:#FFFFFF; --surface-2:#EFF3FB;
+    --line:rgba(15,25,50,.12); --text:#0C1428; --muted:#52607A;
+    --glow:.18; --meshA:.22; --meshB:.18;
   }
-  /* accents by style */
-  [data-style="boy"]{ --accent:#2ED3B7; --accent-2:#3E8BFF; --on-accent:#04231d; }
-  [data-style="girl"]{ --accent:#FF5FA2; --accent-2:#A86BFF; --on-accent:#2a0016; }
+  [data-style="boy"]{ --accent:#28E0C0; --accent-2:#4A8CFF; --on-accent:#04231d; }
+  [data-style="girl"]{ --accent:#FF5FA2; --accent-2:#B06BFF; --on-accent:#2a0016; }
 
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:"Vazirmatn",system-ui,sans-serif;
-    background:var(--bg); color:var(--text); line-height:1.7;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-    font-variant-numeric:tabular-nums;
-    transition:background-color .35s var(--ease),color .35s var(--ease);
+    font-family:"Vazirmatn",system-ui,sans-serif;background:var(--bg);color:var(--text);
+    line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums;
+    transition:background-color .4s var(--ease),color .4s var(--ease);
   }
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
   .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+
+  /* scroll progress */
+  #progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:80;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:0 50%;transition:transform .1s linear}
 
   /* header */
-  header{
-    position:fixed;top:0;inset-inline:0;z-index:60;
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
-    padding:14px clamp(16px,5vw,56px);
-    transition:background-color .2s var(--ease),border-color .2s var(--ease);
-    border-bottom:1px solid transparent;
-  }
-  header.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  header{position:fixed;top:3px;inset-inline:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(16px,5vw,56px);transition:background-color .2s var(--ease),border-color .2s var(--ease),backdrop-filter .2s var(--ease);border-bottom:1px solid transparent}
+  header.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
   .brand{display:flex;align-items:baseline;gap:9px;font-weight:900;letter-spacing:-.03em;direction:ltr}
-  .brand b{font-size:1.32rem;color:var(--text)}
-  .brand b span{color:var(--accent)}
-  .brand small{font-size:.82rem;font-weight:600;color:var(--muted)}
+  .brand b{font-size:1.32rem;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand small{font-size:.8rem;font-weight:700;color:var(--muted)}
   .hgroup{display:flex;align-items:center;gap:clamp(10px,2vw,26px)}
   nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
-  nav a{font-size:.95rem;font-weight:500;color:var(--muted);transition:color .16s var(--ease)}
-  nav a:hover{color:var(--text)}
-  .nav-cta{font-size:.9rem;font-weight:700;color:var(--on-accent);background:var(--accent);padding:9px 16px;border-radius:999px;transition:transform .16s var(--ease),filter .16s var(--ease)}
-  .nav-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  nav a{font-size:.95rem;font-weight:600;color:var(--muted);position:relative;transition:color .16s var(--ease)}
+  nav a::after{content:"";position:absolute;bottom:-6px;inset-inline:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s var(--ease)}
+  nav a:hover{color:var(--text)} nav a:hover::after{transform:scaleX(1)}
+  .nav-cta{font-size:.9rem;font-weight:800;color:var(--on-accent);background:linear-gradient(120deg,var(--accent),var(--accent-2));padding:9px 18px;border-radius:999px;transition:transform .16s var(--ease),filter .16s var(--ease);box-shadow:0 6px 20px color-mix(in srgb,var(--accent) calc(var(--glow)*40%),transparent)}
+  .nav-cta:hover{transform:translateY(-2px);filter:brightness(1.07)}
 
   /* theme switch */
   .switches{display:flex;gap:8px}
   .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
-  .seg button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background-color .16s var(--ease),color .16s var(--ease)}
-  .seg button.on{background:var(--accent);color:var(--on-accent)}
+  .seg button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background-color .16s var(--ease),color .16s var(--ease)}
+  .seg button.on{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--on-accent)}
   .seg button svg{width:14px;height:14px}
   @media(max-width:1080px){nav{display:none}}
   @media(max-width:560px){.switches .seg button span{display:none}.brand small{display:none}}
 
   /* hero */
-  .hero{position:relative;min-height:100dvh;display:flex;align-items:center;padding-top:118px;padding-bottom:64px;overflow:hidden;
-    background:
-      radial-gradient(120% 90% at 85% -10%, color-mix(in srgb,var(--accent) 20%,transparent), transparent 46%),
-      radial-gradient(90% 80% at 8% 112%, color-mix(in srgb,var(--accent-2) 18%,transparent), transparent 50%),
-      linear-gradient(180deg,var(--bg),var(--bg-2));
-  }
-  .hero-grid{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
-    -webkit-mask-image:radial-gradient(80% 60% at 60% 30%,#000,transparent 75%);mask-image:radial-gradient(80% 60% at 60% 30%,#000,transparent 75%)}
-  .hero .wrap{position:relative;z-index:2}
-  h1.display{font-size:clamp(2.7rem,8.4vw,6.6rem);font-weight:900;line-height:.98;letter-spacing:-.045em;max-width:17ch}
-  h1.display em{font-style:normal;color:var(--accent)}
-  .hero p.lead{margin-top:24px;max-width:54ch;font-size:clamp(1.06rem,1.7vw,1.34rem);color:var(--muted);line-height:1.85}
-  .hero-actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  .btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.05rem;padding:15px 28px;border-radius:14px;transition:transform .18s var(--ease),filter .18s var(--ease)}
-  .btn-primary:hover{transform:translateY(-3px);filter:brightness(1.07)}
-  .btn-primary svg{width:20px;height:20px;transition:transform .18s var(--ease)}
-  .btn-primary:hover svg{transform:translateX(-4px)}
-  .btn-wa{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-weight:700;font-size:1.02rem;padding:14px 24px;border-radius:14px;transition:transform .18s var(--ease),border-color .18s var(--ease)}
-  .btn-wa:hover{transform:translateY(-3px);border-color:var(--accent)}
-  .btn-wa svg{width:22px;height:22px;color:#25D366}
+  .hero{position:relative;min-height:100dvh;display:flex;align-items:center;padding-top:120px;padding-bottom:70px;overflow:hidden}
+  .aurora{position:absolute;inset:-20% -10%;z-index:0;filter:blur(40px);opacity:calc(var(--glow)*1.1)}
+  .aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 18s var(--ease) infinite alternate}
+  .aurora i.a{width:46vw;height:46vw;top:-6%;right:-4%;background:radial-gradient(circle,var(--accent),transparent 62%);opacity:var(--meshA)}
+  .aurora i.b{width:40vw;height:40vw;bottom:-10%;left:-6%;background:radial-gradient(circle,var(--accent-2),transparent 62%);opacity:var(--meshB);animation-duration:22s}
+  @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6%,8%,0) scale(1.12)}}
+  .hero-grid{position:absolute;inset:0;z-index:1;opacity:calc(.4*var(--glow)+.15);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(85% 70% at 60% 25%,#000,transparent 78%);mask-image:radial-gradient(85% 70% at 60% 25%,#000,transparent 78%)}
+  .hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,56px);align-items:center}
+  h1.display{font-size:clamp(2.6rem,7.4vw,5.6rem);font-weight:900;line-height:1.0;letter-spacing:-.045em;max-width:15ch}
+  h1.display em{font-style:normal;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{margin-top:22px;max-width:46ch;font-size:clamp(1.06rem,1.7vw,1.3rem);color:var(--muted);line-height:1.85}
+  .hero-actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn-primary{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--on-accent);font-weight:800;font-size:1.05rem;padding:15px 28px;border-radius:14px;transition:transform .18s var(--ease),box-shadow .18s var(--ease);box-shadow:0 10px 30px color-mix(in srgb,var(--accent) calc(var(--glow)*45%),transparent)}
+  .btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);transition:left .5s var(--ease)}
+  .btn-primary:hover{transform:translateY(-3px)} .btn-primary:hover::after{left:130%}
+  .btn-primary svg{width:20px;height:20px;transition:transform .18s var(--ease)} .btn-primary:hover svg{transform:translateX(-4px)}
+  .btn-wa{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-weight:800;font-size:1.02rem;padding:14px 24px;border-radius:14px;transition:transform .18s var(--ease),border-color .18s var(--ease)}
+  .btn-wa:hover{transform:translateY(-3px);border-color:var(--accent)} .btn-wa svg{width:22px;height:22px;color:#25D366}
+
+  /* terminal card */
+  .term{background:linear-gradient(color-mix(in srgb,var(--surface) 90%,transparent),color-mix(in srgb,var(--surface) 90%,transparent)) padding-box,linear-gradient(140deg,var(--accent),transparent 40%,var(--accent-2)) border-box;border:1px solid transparent;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,calc(var(--glow)*.5)),0 0 0 1px color-mix(in srgb,var(--accent) 12%,transparent),0 0 60px color-mix(in srgb,var(--accent) calc(var(--glow)*22%),transparent);backdrop-filter:blur(6px);animation:float 7s var(--ease) infinite alternate}
+  @keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg-2) 70%,transparent)}
+  .term-bar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .dot1{background:#ff5f57}.dot2{background:#febc2e}.dot3{background:#28c840}
+  .term-bar span{margin-inline-start:auto;font-size:.8rem;color:var(--muted);direction:ltr}
+  .term-body{padding:18px 18px 22px;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92rem;line-height:1.9;direction:ltr;text-align:left;color:var(--muted)}
+  .term-body .p{color:var(--accent)}
+  .term-body .cmd{color:var(--text)}
+  .term-body .out{color:var(--muted)}
+  .term-body .out b{color:var(--accent-2);font-weight:600}
+  .term-body .tline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cmd-input{flex:1;min-width:120px;background:transparent;border:0;outline:0;color:var(--text);font-family:inherit;font-size:.92rem;padding:2px 0}
+  .cmd-input::placeholder{color:var(--muted);opacity:.6}
+  .toutput{margin-top:8px;line-height:1.8}
+  .toutput .run{color:var(--muted)}
+  .toutput .msg{display:block;color:var(--text);direction:rtl;text-align:right;margin-top:4px}
+  .toutput .msg b{color:var(--accent)}
+  .toutput a{color:var(--accent-2);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .cursor{display:inline-block;width:8px;height:1.05em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
 
   /* section frame */
   section{position:relative;padding-block:clamp(64px,10vw,120px)}
+  .eyebrowless{position:relative}
   h2.head{font-size:clamp(1.9rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-.035em;line-height:1.08;max-width:22ch}
+  h2.head::after{content:"";display:block;width:64px;height:4px;margin-top:18px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
   .sec-note{margin-top:16px;max-width:56ch;color:var(--muted);font-size:1.06rem}
 
-  /* why band */
-  #why{background:var(--bg-2);border-block:1px solid var(--line)}
-  .why-grid{margin-top:clamp(34px,5vw,52px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,30px)}
-  .why-item{border-inline-start:2px solid var(--accent);padding-inline-start:18px}
-  .why-item h3{font-size:1.16rem;font-weight:800}
-  .why-item p{margin-top:8px;color:var(--muted);font-size:.98rem}
+  /* marquee */
+  #marq{padding-block:26px;background:var(--bg-2);border-block:1px solid var(--line);overflow:hidden}
+  .track{display:flex;gap:14px;width:max-content;animation:scroll 30s linear infinite}
+  #marq:hover .track{animation-play-state:paused}
+  .chip{white-space:nowrap;font-weight:800;font-size:1rem;padding:10px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--text)}
+  .chip b{color:var(--accent)}
+  @keyframes scroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+  /* why */
+  #why{background:var(--bg)}
+  .why-grid{margin-top:clamp(34px,5vw,52px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.2vw,22px)}
+  .gcard{position:relative;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--accent) 55%,transparent),transparent 45%,color-mix(in srgb,var(--accent-2) 45%,transparent)) border-box;border:1px solid transparent;border-radius:20px;padding:26px 22px;transition:transform .2s var(--ease)}
+  .gcard:hover{transform:translateY(-6px)}
+  .gcard .n{font-size:1.5rem;font-weight:900;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gcard h3{font-size:1.14rem;font-weight:800;margin-top:10px}
+  .gcard p{margin-top:8px;color:var(--muted);font-size:.98rem}
   @media(max-width:820px){.why-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:480px){.why-grid{grid-template-columns:1fr}}
 
-  /* services accordion */
-  #services{background:var(--bg)}
+  /* services */
+  #services{background:var(--bg-2);border-block:1px solid var(--line)}
   .acc{margin-top:clamp(34px,5vw,52px);border-top:1px solid var(--line)}
   .acc-item{border-bottom:1px solid var(--line)}
-  .acc-head{width:100%;display:flex;align-items:center;gap:16px;background:transparent;border:0;color:var(--text);font-family:inherit;font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:700;letter-spacing:-.02em;padding:clamp(18px,2.6vw,26px) 4px;cursor:pointer;text-align:start;transition:color .16s var(--ease)}
+  .acc-head{width:100%;display:flex;align-items:center;gap:16px;background:transparent;border:0;color:var(--text);font-family:inherit;font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:800;letter-spacing:-.02em;padding:clamp(18px,2.6vw,26px) 4px;cursor:pointer;text-align:start;transition:color .16s var(--ease)}
   .acc-head:hover{color:var(--accent)}
-  .acc-head .em{font-size:1.4em;line-height:1;width:34px;flex:none;text-align:center}
+  .acc-head .em{font-size:1.5em;line-height:1;width:38px;flex:none;text-align:center}
   .acc-head .ttl{flex:1}
-  .acc-head .chev{width:22px;height:22px;flex:none;color:var(--muted);transition:transform .25s var(--ease)}
-  .acc-item.open .acc-head{color:var(--accent)}
-  .acc-item.open .chev{transform:rotate(180deg)}
-  .acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+  .acc-head .chev{width:22px;height:22px;flex:none;color:var(--muted);transition:transform .25s var(--ease),color .2s var(--ease)}
+  .acc-item.open .acc-head{color:var(--accent)} .acc-item.open .chev{transform:rotate(180deg);color:var(--accent)}
+  .acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
   .acc-item.open .acc-panel{grid-template-rows:1fr}
   .acc-panel>div{overflow:hidden}
-  .acc-inner{padding:0 4px clamp(20px,3vw,30px);color:var(--muted);max-width:70ch}
+  .acc-inner{padding:0 4px clamp(20px,3vw,30px);color:var(--muted);max-width:72ch}
   .acc-inner ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:6px}
-  .acc-inner li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.92rem;font-weight:600;color:var(--text)}
-  .acc-inner .cta{margin-top:16px;display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:.98rem}
+  .acc-inner li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.92rem;font-weight:600;color:var(--text);transition:border-color .16s var(--ease)}
+  .acc-inner li:hover{border-color:var(--accent)}
+  .acc-inner .cta{margin-top:16px;display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:800;font-size:.98rem}
 
   /* apps */
-  #apps{background:var(--bg-2);border-block:1px solid var(--line)}
-  .apps-grid{margin-top:clamp(36px,5vw,54px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,22px)}
-  .app{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:transform .2s var(--ease),border-color .2s var(--ease)}
-  .app:hover{transform:translateY(-5px);border-color:var(--accent)}
-  .app-top{display:flex;align-items:center;gap:12px}
-  .app-ico{width:52px;height:52px;border-radius:13px;object-fit:cover;flex:none;background:var(--surface-2)}
-  .app-name{font-weight:700;font-size:1rem;line-height:1.35}
+  #apps{background:var(--bg)}
+  .apps-grid{margin-top:clamp(36px,5vw,54px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,20px)}
+  .app{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
+  .app::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%);opacity:0;transition:opacity .25s var(--ease)}
+  .app:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 40px rgba(0,0,0,calc(var(--glow)*.4))}
+  .app:hover::before{opacity:1}
+  .app-top{display:flex;align-items:center;gap:12px;position:relative}
+  .app-ico{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none;background:var(--surface-2);box-shadow:0 6px 16px rgba(0,0,0,calc(var(--glow)*.35))}
+  .app-name{font-weight:800;font-size:1rem;line-height:1.35}
   .app-cat{font-size:.85rem;color:var(--muted);margin-top:3px}
-  .app-more{max-height:0;opacity:0;overflow:hidden;color:var(--muted);font-size:.92rem;transition:max-height .3s var(--ease),opacity .25s var(--ease)}
+  .app-more{max-height:0;opacity:0;overflow:hidden;color:var(--muted);font-size:.92rem;transition:max-height .3s var(--ease),opacity .25s var(--ease);position:relative}
   .app:hover .app-more,.app:focus-within .app-more{max-height:120px;opacity:1}
-  .app-stores{display:flex;gap:8px;margin-top:auto}
-  .store{flex:1;text-align:center;font-size:.85rem;font-weight:600;padding:9px 6px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);color:var(--muted);transition:color .16s var(--ease),border-color .16s var(--ease)}
+  .app-stores{display:flex;gap:8px;margin-top:auto;position:relative}
+  .store{flex:1;text-align:center;font-size:.85rem;font-weight:700;padding:9px 6px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);color:var(--muted);transition:color .16s var(--ease),border-color .16s var(--ease)}
   .store:hover{color:var(--text);border-color:var(--accent)}
   .stores-note{margin-top:clamp(26px,4vw,40px);display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:1rem;align-items:center}
-  .stores-note a{color:var(--text);font-weight:700;border-bottom:2px solid var(--accent);transition:color .16s var(--ease)}
+  .stores-note a{color:var(--text);font-weight:800;border-bottom:2px solid var(--accent);transition:color .16s var(--ease)}
   .stores-note a:hover{color:var(--accent)}
   @media(max-width:900px){.apps-grid{grid-template-columns:repeat(3,1fr)}}
   @media(max-width:620px){.apps-grid{grid-template-columns:repeat(2,1fr)}}
 
   /* work */
-  #work{background:var(--bg)}
-  .vpn{margin-top:clamp(34px,5vw,54px);margin-bottom:clamp(34px,5vw,54px);display:grid;grid-template-columns:1.25fr .9fr;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;align-items:stretch}
+  #work{background:var(--bg-2);border-block:1px solid var(--line)}
+  .vpn{margin-top:clamp(34px,5vw,54px);margin-bottom:clamp(34px,5vw,54px);display:grid;grid-template-columns:1.25fr .9fr;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--accent) 50%,transparent),transparent 40%,color-mix(in srgb,var(--accent-2) 50%,transparent)) border-box;border:1px solid transparent;border-radius:26px;overflow:hidden;align-items:stretch}
   .vpn-shot{background:#04140f;display:flex;align-items:center}
   .vpn-shot img{width:100%;height:auto}
   .vpn-body{padding:clamp(24px,4vw,50px);display:flex;flex-direction:column;justify-content:center}
   .vpn-body h3{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:900;letter-spacing:-.03em;direction:ltr;text-align:start}
   .vpn-body h3 em{font-style:normal;color:var(--accent)}
   .vpn-body p{margin-top:14px;color:var(--muted);font-size:1.05rem;max-width:46ch}
-  .vpn-feats{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 20px;font-size:.96rem;font-weight:600;color:var(--accent)}
+  .vpn-feats{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 20px;font-size:.96rem;font-weight:700;color:var(--accent)}
   .vpn-feats span{color:var(--muted);font-weight:400}
   @media(max-width:760px){.vpn{grid-template-columns:1fr}.vpn-shot{order:-1}}
-  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,30px)}
-  .card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .22s var(--ease),border-color .22s var(--ease)}
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,28px)}
+  .card{position:relative;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .22s var(--ease),border-color .22s var(--ease)}
   .card:hover,.card:focus-within{transform:translateY(-6px);border-color:var(--accent)}
-  .card .visual{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--surface-2)}
+  .card .visual{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(120% 120% at 20% 10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 55%),var(--surface-2)}
   .card .visual svg{width:120px;height:120px}
   .card .meta{padding:22px 24px 26px}
   .card h3{font-size:1.28rem;font-weight:800;letter-spacing:-.02em}
   .card p{margin-top:8px;color:var(--muted);font-size:1rem}
-  .card .kind{margin-top:14px;font-size:.9rem;font-weight:700;color:var(--accent)}
+  .card .kind{margin-top:14px;font-size:.9rem;font-weight:800;color:var(--accent)}
   .card .more{max-height:0;opacity:0;overflow:hidden;color:var(--muted);font-size:.94rem;transition:max-height .3s var(--ease),opacity .25s var(--ease)}
   .card:hover .more,.card:focus-within .more{max-height:140px;opacity:1;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
   @media(max-width:640px){.work-grid{grid-template-columns:1fr}}
 
   /* instagram */
-  #ig{background:var(--bg-2);border-block:1px solid var(--line)}
-  .ig-box{margin-top:clamp(30px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,40px);flex-wrap:wrap;
-    background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 14%,transparent),color-mix(in srgb,var(--accent-2) 12%,transparent)),var(--surface);
-    border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4vw,46px)}
+  #ig{background:var(--bg)}
+  .ig-box{margin-top:clamp(30px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,40px);flex-wrap:wrap;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent-2) 14%,transparent)),var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,4vw,46px)}
   .ig-txt{max-width:54ch}
   .ig-txt h3{font-size:clamp(1.4rem,2.8vw,2rem);font-weight:800;letter-spacing:-.025em}
   .ig-txt p{margin-top:12px;color:var(--muted);font-size:1.05rem}
-  .btn-ig{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.05rem;padding:15px 26px;border-radius:14px;white-space:nowrap;transition:transform .18s var(--ease),filter .18s var(--ease)}
-  .btn-ig:hover{transform:translateY(-3px);filter:brightness(1.07)}
-  .btn-ig svg{width:24px;height:24px}
+  .btn-ig{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--on-accent);font-weight:800;font-size:1.05rem;padding:15px 26px;border-radius:14px;white-space:nowrap;transition:transform .18s var(--ease),filter .18s var(--ease)}
+  .btn-ig:hover{transform:translateY(-3px);filter:brightness(1.07)} .btn-ig svg{width:24px;height:24px}
 
   /* training */
-  #training{background:var(--bg)}
-  .train{margin-top:clamp(34px,5vw,52px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,4vw,44px);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4vw,50px)}
+  #training{background:var(--bg-2);border-block:1px solid var(--line)}
+  .train{margin-top:clamp(34px,5vw,52px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,4vw,44px);align-items:center;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--accent) 45%,transparent),transparent 45%,color-mix(in srgb,var(--accent-2) 45%,transparent)) border-box;border:1px solid transparent;border-radius:26px;padding:clamp(26px,4vw,50px)}
   .train h3{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:900;letter-spacing:-.03em}
   .train p{margin-top:14px;color:var(--muted);font-size:1.05rem;max-width:52ch}
   .train ul{list-style:none;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
   .train li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.98rem}
   .train li svg{width:18px;height:18px;color:var(--accent);flex:none}
   .train-side{display:flex;flex-direction:column;gap:14px}
-  .loc{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line)}
+  .loc{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line);transition:border-color .16s var(--ease),transform .16s var(--ease)}
+  .loc:hover{border-color:var(--accent);transform:translateX(-4px)}
   .loc svg{width:26px;height:26px;color:var(--accent);flex:none}
-  .loc .lt{font-weight:700}
-  .loc .ls{font-size:.9rem;color:var(--muted)}
+  .loc .lt{font-weight:800} .loc .ls{font-size:.9rem;color:var(--muted)}
   .train .btn-primary{margin-top:6px;align-self:flex-start}
   @media(max-width:760px){.train{grid-template-columns:1fr}.train ul{grid-template-columns:1fr}}
 
   /* final cta */
-  #cta{background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent-2) 18%,transparent)),var(--bg-2);border-top:1px solid var(--line);text-align:center}
+  #cta{position:relative;background:var(--bg);text-align:center;overflow:hidden}
+  #cta::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),radial-gradient(70% 60% at 80% 100%,color-mix(in srgb,var(--accent-2) 20%,transparent),transparent 60%)}
+  #cta .wrap{position:relative}
   #cta h2{font-size:clamp(2rem,5.5vw,3.6rem);font-weight:900;letter-spacing:-.04em;max-width:16ch;margin-inline:auto}
   #cta p{margin-top:16px;color:var(--muted);font-size:1.1rem;max-width:48ch;margin-inline:auto}
   .cta-actions{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 
   /* contact */
-  #contact{background:var(--bg);border-top:1px solid var(--line)}
-  .contact-box{margin-top:clamp(30px,5vw,48px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,56px);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--r) + 8px);padding:clamp(26px,5vw,54px);position:relative;overflow:hidden}
-  .contact-box::before{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%)}
-  .contact-box>*{position:relative;z-index:1}
+  #contact{background:var(--bg-2);border-top:1px solid var(--line)}
+  .contact-box{margin-top:clamp(30px,5vw,48px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,56px);align-items:center;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--accent) 50%,transparent),transparent 45%,color-mix(in srgb,var(--accent-2) 50%,transparent)) border-box;border:1px solid transparent;border-radius:28px;padding:clamp(26px,5vw,54px);position:relative;overflow:hidden}
   .phone{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:900;letter-spacing:-.03em;direction:ltr;text-align:start;display:inline-block}
-  .phone a{transition:color .16s var(--ease)}
-  .phone a:hover{color:var(--accent)}
+  .phone a{transition:color .16s var(--ease)} .phone a:hover{color:var(--accent)}
   .contact-sub{margin-top:10px;color:var(--muted);font-size:1.05rem}
   .channels{display:flex;flex-direction:column;gap:12px}
-  .chan{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);transition:transform .16s var(--ease),border-color .16s var(--ease)}
+  .chan{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);transition:transform .16s var(--ease),border-color .16s var(--ease)}
   .chan:hover{transform:translateX(-4px);border-color:var(--accent)}
   .chan svg{width:26px;height:26px;flex:none}
-  .chan .cn{font-weight:700}
-  .chan .ch{margin-inline-start:auto;color:var(--muted);font-size:.95rem;direction:ltr}
+  .chan .cn{font-weight:800} .chan .ch{margin-inline-start:auto;color:var(--muted);font-size:.95rem;direction:ltr}
   @media(max-width:720px){.contact-box{grid-template-columns:1fr}}
 
   footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
   .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-  .foot b{color:var(--text);font-weight:800;letter-spacing:-.02em;direction:ltr}
+  .foot b{background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;letter-spacing:-.02em;direction:ltr}
 
-  /* mobile sticky action bar */
-  .mobar{position:fixed;bottom:0;inset-inline:0;z-index:70;display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px clamp(12px,4vw,20px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  /* mobile sticky bar */
+  .mobar{position:fixed;bottom:0;inset-inline:0;z-index:70;display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px clamp(12px,4vw,20px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .mobar a{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:.95rem;padding:13px 8px;border-radius:13px}
-  .mobar .m-call{background:var(--accent);color:var(--on-accent)}
+  .mobar .m-call{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--on-accent)}
   .mobar .m-wa{background:#25D366;color:#04231a}
   .mobar .m-order{background:var(--surface);border:1px solid var(--line);color:var(--text)}
   .mobar svg{width:18px;height:18px}
-  @media(max-width:720px){.mobar{display:grid}body{padding-bottom:74px}}
+  @media(max-width:720px){.mobar{display:grid}body{padding-bottom:74px}.hero .wrap{grid-template-columns:1fr}.term{order:-1}}
+
+  /* bidi-safe handle */
+  .handle{unicode-bidi:isolate;direction:ltr;display:inline-block}
+
+  /* showcase (image work) */
+  .showcase{margin-top:clamp(34px,5vw,54px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,26px)}
+  .shot{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease)}
+  .shot:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 24px 60px rgba(0,0,0,calc(var(--glow)*.5))}
+  .shot-img{height:240px;overflow:hidden;background:var(--surface-2)}
+  .shot-img img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s var(--ease)}
+  .shot:hover .shot-img img{transform:scale(1.07)}
+  .shot-cap{padding:20px 22px 24px}
+  .shot-cap h3{font-size:1.22rem;font-weight:800;letter-spacing:-.02em}
+  .shot-cap p{margin-top:10px;color:var(--muted);font-size:.98rem;line-height:1.7}
+  .shot-cap .tag{display:inline-block;margin-top:14px;font-size:.82rem;font-weight:800;color:var(--on-accent);background:linear-gradient(120deg,var(--accent),var(--accent-2));padding:5px 12px;border-radius:999px}
+  @media(max-width:820px){.showcase{grid-template-columns:1fr}}
+  .sub{margin-top:clamp(40px,6vw,58px);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;letter-spacing:-.02em}
+  .soon{border:1px dashed var(--line);background:transparent;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-weight:700;min-height:120px}
+
+  /* back to top */
+  #totop{position:fixed;bottom:22px;inset-inline-end:22px;z-index:65;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--on-accent);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,calc(var(--glow)*.4))}
+  #totop.show{opacity:1;transform:none;pointer-events:auto}
+  #totop svg{width:22px;height:22px}
+  @media(max-width:720px){#totop{bottom:78px}}
+
+  /* other works (compact bar) */
+  .otherwrap{margin-top:clamp(26px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 18px;border-radius:16px;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--accent) 45%,transparent),transparent 45%,color-mix(in srgb,var(--accent-2) 45%,transparent)) border-box;border:1px solid transparent}
+  .other-title{font-weight:800;color:var(--text);font-size:1.02rem;display:inline-flex;align-items:center;gap:8px}
+  .other-title::before{content:"◆";color:var(--accent);font-size:.8em}
+  .other-list{display:flex;flex-wrap:wrap;gap:10px}
+  .other-item{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;color:var(--muted);background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:8px 13px;transition:color .16s var(--ease),border-color .16s var(--ease)}
+  .other-item:hover{color:var(--text);border-color:var(--accent)}
+  .other-item i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);display:inline-block}
+  .other-item.more i{background:var(--muted);box-shadow:none}
+
+  /* custom cursor (no trail) */
+  #cursorfx{position:fixed;inset:0;z-index:9999;pointer-events:none}
+  .fx, .fx *{cursor:none!important}
+
+  /* brand logo */
+  .brand .logo{flex:none;color:var(--text)}
+
+  /* kinetic hero title */
+  h1.display .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  h1.display.in .w{opacity:1;transform:none}
+
+  /* marquee edge fade */
+  #marq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+
+  /* stats bar */
+  #stats{background:var(--bg);padding-block:clamp(40px,6vw,64px)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,24px)}
+  .stat{text-align:center;padding:22px 12px;border-radius:18px;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--accent) 45%,transparent),transparent 50%,color-mix(in srgb,var(--accent-2) 45%,transparent)) border-box;border:1px solid transparent}
+  .stat .num{font-size:clamp(2rem,5vw,3.1rem);font-weight:900;letter-spacing:-.03em;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+  .stat .lbl{margin-top:6px;color:var(--muted);font-size:.98rem;font-weight:600}
+  @media(max-width:720px){.stats{grid-template-columns:1fr 1fr}}
+
+  /* 3d tilt */
+  .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease)}
+
+  /* footer banner */
+  .footbanner{position:relative;margin-top:clamp(40px,6vw,70px);border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,calc(var(--glow)*.45))}
+  .footbanner img{width:100%;height:auto;display:block}
+  .footbanner .fb-cta{position:absolute;inset-inline:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:clamp(16px,3vw,28px);background:linear-gradient(0deg,rgba(4,8,16,.78),transparent)}
+  .footbanner .fb-cta p{color:#EAF2FF;font-weight:800;font-size:clamp(1rem,2.4vw,1.4rem);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .footbanner .fb-cta a{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--on-accent);font-weight:800;padding:12px 22px;border-radius:999px;white-space:nowrap;transition:transform .18s var(--ease)}
+  .footbanner .fb-cta a:hover{transform:translateY(-2px)}
+  @media(max-width:640px){.footbanner .fb-cta{position:static;background:var(--surface);justify-content:center;text-align:center}}
+
+  /* floating call */
+  #callfloat{position:fixed;bottom:24px;inset-inline-start:24px;z-index:75;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,var(--accent),var(--accent-2));color:var(--on-accent);box-shadow:0 12px 34px color-mix(in srgb,var(--accent) 45%,transparent);transition:transform .2s var(--ease)}
+  #callfloat:hover{transform:translateY(-4px) scale(1.05)}
+  #callfloat svg{width:28px;height:28px}
+  #callfloat::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:callpulse 2.4s var(--ease) infinite}
+  @keyframes callpulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+  @media(max-width:720px){#callfloat{display:none}}
+
+  /* quick order form */
+  .order{margin-top:clamp(22px,3.4vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .order .of-title{grid-column:1/-1;font-weight:800;font-size:1.05rem}
+  .order label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted);font-weight:600}
+  .order input,.order select{font-family:inherit;font-size:.95rem;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;transition:border-color .16s var(--ease)}
+  .order input:focus,.order select:focus{border-color:var(--accent)}
+  .order .btn-primary{grid-column:1/-1;justify-content:center}
+  @media(max-width:640px){.order{grid-template-columns:1fr}}
 
   /* reveal */
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -239,18 +357,22 @@
 
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
-    .reveal{opacity:1;transform:none}
+    .reveal{opacity:1;transform:none}.cursor{animation:none}
   }
-
-  /* hide host-injected branding chrome */
   html,body{padding-top:0!important}
   [id^="mulepage"],[class^="mulepage"],[class*="mulepage-"]{display:none!important;visibility:hidden!important;width:0!important;height:0!important;opacity:0!important;pointer-events:none!important}
 </style>
 </head>
 <body>
 
+<div id="progress"></div>
+<canvas id="cursorfx" aria-hidden="true"></canvas>
+
 <header id="top">
-  <div class="brand"><b>smpd<span>artworks</span></b><small>SMPD</small></div>
+  <a class="brand" href="#top" aria-label="smpdartworks SMPD">
+    <svg class="logo" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="16" fill="none" stroke="url(#lg)" stroke-width="3"/><path d="M24 20l-8 12 8 12" fill="none" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 20l8 12-8 12" fill="none" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 18l-6 28" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+    <b>smpdartworks</b><small>SMPD</small>
+  </a>
   <div class="hgroup">
     <nav>
       <a href="#services">خدمات</a>
@@ -275,19 +397,56 @@
 
 <!-- HERO -->
 <section class="hero">
+  <div class="aurora" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap">
-    <h1 class="display">ایده‌ات را به <em>محصول</em> واقعی تبدیل می‌کنم</h1>
-    <p class="lead">طراحی و ادیت، برنامه‌نویسی، انیمیشن، هوش مصنوعی و آموزش خصوصی؛ همه زیر برند <b>smpdartworks</b>. یک نفر، هر چیزی که پروژه‌ات لازم دارد.</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="#contact">
-        شروع پروژه و مشاورهٔ رایگان
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-      </a>
-      <a class="btn-wa" href="https://wa.me/989333112155" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-1.3-.4-3.1-1.5-4.4-3.3-1-1.4-1.3-2.6-1.3-3.3 0-.6.4-1.4.9-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .5.4.7 1 1.2 1.7 1.6.3.1.4.1.6-.1l.5-.6c.2-.2.4-.1.6 0l1.7.9c.3.2.4.3.4.5 0 .2 0 .8-.2 1.2z"/></svg>
-        سفارش در واتساپ
-      </a>
+    <div>
+      <h1 class="display" id="heroTitle">ایده‌ات را به <em>محصول</em> واقعی تبدیل می‌کنم</h1>
+      <p class="lead">طراحی و ادیت، برنامه‌نویسی، انیمیشن، هوش مصنوعی و آموزش خصوصی؛ همه زیر برند <b>smpdartworks</b>. یک نفر، هر چیزی که پروژه‌ات لازم دارد.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#contact">شروع پروژه و مشاورهٔ رایگان
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        </a>
+        <a class="btn-wa" href="https://wa.me/989333112155" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-1.3-.4-3.1-1.5-4.4-3.3-1-1.4-1.3-2.6-1.3-3.3 0-.6.4-1.4.9-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .5.4.7 1 1.2 1.7 1.6.3.1.4.1.6-.1l.5-.6c.2-.2.4-.1.6 0l1.7.9c.3.2.4.3.4.5 0 .2 0 .8-.2 1.2z"/></svg>
+          سفارش در واتساپ
+        </a>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span>@smpdartworks — bash</span></div>
+      <div class="term-body" id="termBody">
+        <div class="tline"><span class="p handle">@smpdartworks:~$</span> <span class="cmd">whoami</span></div>
+        <div class="out">SMPD · smpdartworks · <b>طراحی، برنامه‌نویسی، انیمیشن، AI، موسیقی، ادمینی</b></div>
+        <div class="tline"><span class="p handle">@smpdartworks:~$</span> <input id="cmd" class="cmd-input" type="text" placeholder="یک دستور بنویس و Enter بزن…" autocomplete="off" spellcheck="false" aria-label="ورودی ترمینال"></div>
+        <div id="toutput" class="toutput" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section id="marq" aria-label="تخصص‌ها">
+  <div class="track" id="track">
+    <span class="chip">🎨 <b>طراحی و ادیت عکس و فیلم</b></span>
+    <span class="chip">♥️ <b>متخصص فتوشاپ</b></span>
+    <span class="chip">💡 <b>برنامه‌نویس موبایل و ویندوز</b></span>
+    <span class="chip">🌀 <b>سناریو و انیمیشن</b></span>
+    <span class="chip">◄ <b>نرم‌افزار و AI</b></span>
+    <span class="chip">◄ <b>موسیقی، پادکست، ریلز</b></span>
+    <span class="chip">◄ <b>قبول ادمینی</b></span>
+    <span class="chip">🎓 <b>آموزش خصوصی</b></span>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" aria-label="آمار">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-count="12">۰</div><div class="lbl">اپلیکیشن منتشرشده</div></div>
+      <div class="stat reveal"><div class="num" data-count="2">۰</div><div class="lbl">فروشگاه (بازار و مایکت)</div></div>
+      <div class="stat reveal"><div class="num" data-count="7">۰</div><div class="lbl">تخصص رسمی</div></div>
+      <div class="stat reveal"><div class="num" data-count="3">۰</div><div class="lbl">شهر برای آموزش حضوری</div></div>
     </div>
   </div>
 </section>
@@ -297,10 +456,10 @@
   <div class="wrap">
     <h2 class="head reveal">چرا سفارش به SMPD؟</h2>
     <div class="why-grid">
-      <div class="why-item reveal"><h3>یک نفر، همه‌کاره</h3><p>از طراحی و ادیت تا برنامه‌نویسی و انیمیشن؛ بدون هماهنگی با چند نفر.</p></div>
-      <div class="why-item reveal"><h3>خروجی واقعی</h3><p>اپ و ابزاری که همین حالا روی گوشی و ویندوز در حال استفاده است، نه فقط دمو.</p></div>
-      <div class="why-item reveal"><h3>سرعت و پشتیبانی</h3><p>تحویل مرحله‌به‌مرحله، پاسخ‌گویی در واتساپ و همراهی بعد از تحویل.</p></div>
-      <div class="why-item reveal"><h3>آموزش هم داری</h3><p>اگر خودت می‌خواهی بسازی، کلاس خصوصی در قم و کاشان برگزار می‌کنم.</p></div>
+      <div class="gcard reveal"><div class="n">۰۱</div><h3>یک نفر، همه‌کاره</h3><p>از طراحی و ادیت تا برنامه‌نویسی و انیمیشن؛ بدون هماهنگی با چند نفر.</p></div>
+      <div class="gcard reveal"><div class="n">۰۲</div><h3>خروجی واقعی</h3><p>اپ و ابزاری که همین حالا روی گوشی و ویندوز در حال استفاده است.</p></div>
+      <div class="gcard reveal"><div class="n">۰۳</div><h3>سرعت و پشتیبانی</h3><p>تحویل مرحله‌به‌مرحله، پاسخ‌گویی در واتساپ و همراهی بعد از تحویل.</p></div>
+      <div class="gcard reveal"><div class="n">۰۴</div><h3>آموزش هم داری</h3><p>اگر خودت می‌خواهی بسازی، کلاس خصوصی در قم و کاشان برگزار می‌کنم.</p></div>
     </div>
   </div>
 </section>
@@ -364,75 +523,51 @@
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq" aria-label="پرسش‌های متداول">
+  <div class="wrap">
+    <h2 class="head reveal">سوال‌های پرتکرار</h2>
+    <div class="acc" id="faqacc">
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="em">⏱️</span><span class="ttl">زمان تحویل چقدر است؟</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><div><div class="acc-inner">بسته به نوع کار؛ یک طرح گرافیکی معمولاً ۱ تا ۳ روز، یک اپ یا نرم‌افزار بعد از تعیین دقیق امکانات زمان‌بندی می‌شود. همه‌چیز مرحله‌به‌مرحله و با تأیید شما پیش می‌رود.</div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="em">🛡️</span><span class="ttl">گارانتی و پشتیبانی دارید؟</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><div><div class="acc-inner">بله. بعد از تحویل، رفع باگ و پشتیبانی اولیه انجام می‌شود و برای توسعهٔ بعدی هم در واتساپ در دسترس هستم.</div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="em">🎓</span><span class="ttl">کلاس‌های آموزش چطور برگزار می‌شود؟</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><div><div class="acc-inner">آموزش خصوصی و پروژه‌محور، حضوری در قم و کاشان و شهرهای اطراف. سرفصل و زمان‌بندی بر اساس سطح شما تنظیم می‌شود.</div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false"><span class="em">💬</span><span class="ttl">چطور سفارش بدهم؟</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="acc-panel"><div><div class="acc-inner">از فرم «سفارش سریع» در همین صفحه یا مستقیم از واتساپ/تماس استفاده کن. مشاورهٔ اولیه رایگان است.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- APPS -->
 <section id="apps">
   <div class="wrap">
     <h2 class="head reveal">اپلیکیشن‌های موبایل</h2>
-    <p class="sec-note reveal">برنامه‌های منتشرشدهٔ smpdartworks در کافه‌بازار و مایکت؛ برای دیدن توضیح بیشتر، نشانگر را روی هر کارت بگیر.</p>
+    <p class="sec-note reveal">برنامه‌های منتشرشدهٔ smpdartworks در کافه‌بازار و مایکت؛ برای توضیح بیشتر، نشانگر را روی هر کارت بگیر.</p>
     <div class="apps-grid">
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/ir.yaz.zaman.webp" alt="کتاب؛ زمانی بر مردم خواهد آمد" loading="lazy"><div><div class="app-name">کتاب؛ زمانی بر مردم خواهد آمد</div><div class="app-cat">کتاب و معارف</div></div></div>
-        <div class="app-more">مجموعه روایات آخرالزمانی با متنی خوانا و جست‌وجوی سریع.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.yaz.zaman" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.yaz.zaman" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/abjad.webp" alt="محاسبه عدد ابجد" loading="lazy"><div><div class="app-name">محاسبه عدد ابجد</div><div class="app-cat">ابجد و مذهبی</div></div></div>
-        <div class="app-more">محاسبهٔ رایگان حروف ابجد با توضیح ساده و دقیق.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/com.smpdartworks.abjad" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/com.smpdartworks.abjad" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/prices.webp" alt="قیمت طلا و ارز آنلاین" loading="lazy"><div><div class="app-name">قیمت طلا و ارز آنلاین</div><div class="app-cat">امور مالی</div></div></div>
-        <div class="app-more">نرخ لحظه‌ای دلار، سکه، طلا و نقره به تومان با منبع معتبر.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/com.smpdartworks.prices" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/com.smpdartworks.prices" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/sanatlmantal.webp" alt="سانتال مانتال" loading="lazy"><div><div class="app-name">سانتال مانتال</div><div class="app-cat">سبک زندگی</div></div></div>
-        <div class="app-more">پرسش‌های تأملی سانتال مانتال برای خودشناسی روزانه.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/com.smpdartworks.sanatlmantal" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/com.smpdartworks.sanatlmantal" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/chi_bepazam.webp" alt="چی بپزم" loading="lazy"><div><div class="app-name">چی بپزم؟</div><div class="app-cat">آشپزی</div></div></div>
-        <div class="app-more">با هر موادِ موجود در خانه، غذای پیشنهادی بگیر.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.chi_bepazam" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.chi_bepazam" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/cheraghyad.webp" alt="چراغ یاد" loading="lazy"><div><div class="app-name">چراغ یاد</div><div class="app-cat">احکام و مذهبی</div></div></div>
-        <div class="app-more">آموزش احکام میت در قرآن و روایات، گام‌به‌گام.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.cheraghyad" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.cheraghyad" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/zabanshow.webp" alt="زبان شو" loading="lazy"><div><div class="app-name">زبان شو</div><div class="app-cat">آموزش انگلیسی</div></div></div>
-        <div class="app-more">یادگیری انگلیسی با ویدیو و تلفظ صحیح.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.zabanshow" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.zabanshow" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/tabirkhab.webp" alt="تعبیر خواب جامع" loading="lazy"><div><div class="app-name">تعبیر خواب جامع</div><div class="app-cat">سبک زندگی</div></div></div>
-        <div class="app-more">دایره‌المعارف تعبیر خواب با جست‌وجوی سریع.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.tabirkhabsmpd" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.tabirkhabsmpd" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/haftkhan.webp" alt="هفت خان" loading="lazy"><div><div class="app-name">هفت خان</div><div class="app-cat">بازی ماجراجویی</div></div></div>
-        <div class="app-more">بازی ماجراجویی هفت‌خان با فضای ایرانی.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpd.haftkhan" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpd.haftkhan" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/qrcode.webp" alt="کیوآر ساز من" loading="lazy"><div><div class="app-name">کیوآر ساز من</div><div class="app-cat">ابزارها</div></div></div>
-        <div class="app-more">ساخت و ذخیرهٔ کیوآر کاربردی برای لینک و متن.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.qrcode" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.qrcode" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/goldboard.webp" alt="تابلو نرخ آنلاین Android TV" loading="lazy"><div><div class="app-name">تابلو نرخ آنلاین TV</div><div class="app-cat">ابزارها · اندروید تی‌وی</div></div></div>
-        <div class="app-more">تابلوی نرخ زندهٔ ارز و سکه مخصوص تلویزیون اندروید.</div>
-        <div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/com.smpdartworks.goldboard" target="_blank" rel="noopener">بازار</a></div>
-      </div>
-      <div class="app reveal">
-        <div class="app-top"><img class="app-ico" src="assets/apps/promptchi.png" alt="پرامپت چی" loading="lazy"><div><div class="app-name">پرامپت چی</div><div class="app-cat">گالری پرامپت AI</div></div></div>
-        <div class="app-more">مجموعه پرامپت‌های آمادهٔ هوش مصنوعی برای تصویر و متن.</div>
-        <div class="app-stores"><a class="store" href="https://myket.ir/app/ir.smpdartworks.promptchi" target="_blank" rel="noopener">مایکت</a></div>
-      </div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/ir.yaz.zaman.webp" alt="کتاب؛ زمانی بر مردم خواهد آمد" loading="lazy"><div><div class="app-name">کتاب؛ زمانی بر مردم خواهد آمد</div><div class="app-cat">کتاب و معارف</div></div></div><div class="app-more">مجموعه روایات آخرالزمانی با متنی خوانا و جست‌وجوی سریع.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.yaz.zaman" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.yaz.zaman" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/abjad.webp" alt="محاسبه عدد ابجد" loading="lazy"><div><div class="app-name">محاسبه عدد ابجد</div><div class="app-cat">ابجد و مذهبی</div></div></div><div class="app-more">محاسبهٔ رایگان حروف ابجد با توضیح ساده و دقیق.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/com.smpdartworks.abjad" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/com.smpdartworks.abjad" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/prices.webp" alt="قیمت طلا و ارز آنلاین" loading="lazy"><div><div class="app-name">قیمت طلا و ارز آنلاین</div><div class="app-cat">امور مالی</div></div></div><div class="app-more">نرخ لحظه‌ای دلار، سکه، طلا و نقره به تومان با منبع معتبر.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/com.smpdartworks.prices" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/com.smpdartworks.prices" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/sanatlmantal.webp" alt="سانتال مانتال" loading="lazy"><div><div class="app-name">سانتال مانتال</div><div class="app-cat">سبک زندگی</div></div></div><div class="app-more">پرسش‌های تأملی سانتال مانتال برای خودشناسی روزانه.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/com.smpdartworks.sanatlmantal" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/com.smpdartworks.sanatlmantal" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/chi_bepazam.webp" alt="چی بپزم" loading="lazy"><div><div class="app-name">چی بپزم؟</div><div class="app-cat">آشپزی</div></div></div><div class="app-more">با هر موادِ موجود در خانه، غذای پیشنهادی بگیر.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.chi_bepazam" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.chi_bepazam" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/cheraghyad.webp" alt="چراغ یاد" loading="lazy"><div><div class="app-name">چراغ یاد</div><div class="app-cat">احکام و مذهبی</div></div></div><div class="app-more">آموزش احکام میت در قرآن و روایات، گام‌به‌گام.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.cheraghyad" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.cheraghyad" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/zabanshow.webp" alt="زبان شو" loading="lazy"><div><div class="app-name">زبان شو</div><div class="app-cat">آموزش انگلیسی</div></div></div><div class="app-more">یادگیری انگلیسی با ویدیو و تلفظ صحیح.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.zabanshow" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.zabanshow" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/tabirkhab.webp" alt="تعبیر خواب جامع" loading="lazy"><div><div class="app-name">تعبیر خواب جامع</div><div class="app-cat">سبک زندگی</div></div></div><div class="app-more">دایره‌المعارف تعبیر خواب با جست‌وجوی سریع.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.tabirkhabsmpd" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.tabirkhabsmpd" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/haftkhan.webp" alt="هفت خان" loading="lazy"><div><div class="app-name">هفت خان</div><div class="app-cat">بازی ماجراجویی</div></div></div><div class="app-more">بازی ماجراجویی هفت‌خان با فضای ایرانی.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpd.haftkhan" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpd.haftkhan" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/qrcode.webp" alt="کیوآر ساز من" loading="lazy"><div><div class="app-name">کیوآر ساز من</div><div class="app-cat">ابزارها</div></div></div><div class="app-more">ساخت و ذخیرهٔ کیوآر کاربردی برای لینک و متن.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/ir.smpdartworks.qrcode" target="_blank" rel="noopener">بازار</a><a class="store" href="https://myket.ir/app/ir.smpdartworks.qrcode" target="_blank" rel="noopener">مایکت</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/goldboard.webp" alt="تابلو نرخ آنلاین Android TV" loading="lazy"><div><div class="app-name">تابلو نرخ آنلاین TV</div><div class="app-cat">ابزارها · اندروید تی‌وی</div></div></div><div class="app-more">تابلوی نرخ زندهٔ ارز و سکه مخصوص تلویزیون اندروید.</div><div class="app-stores"><a class="store" href="https://cafebazaar.ir/app/com.smpdartworks.goldboard" target="_blank" rel="noopener">بازار</a></div></div>
+      <div class="app reveal"><div class="app-top"><img class="app-ico" width="54" height="54" src="assets/apps/promptchi.webp" alt="پرامپت چی" loading="lazy"><div><div class="app-name">پرامپت چی</div><div class="app-cat">گالری پرامپت AI</div></div></div><div class="app-more">مجموعه پرامپت‌های آمادهٔ هوش مصنوعی برای تصویر و متن.</div><div class="app-stores"><a class="store" href="https://myket.ir/app/ir.smpdartworks.promptchi" target="_blank" rel="noopener">مایکت</a></div></div>
     </div>
-    <p class="stores-note reveal">
-      پروفایل توسعه‌دهنده:
+    <p class="stores-note reveal">پروفایل توسعه‌دهنده:
       <a href="https://cafebazaar.ir/developer/703487770416" target="_blank" rel="noopener">کافه‌بازار</a>
       <a href="https://myket.ir/developer/dev-108603" target="_blank" rel="noopener">مایکت</a>
     </p>
@@ -442,55 +577,32 @@
 <!-- WORK -->
 <section id="work">
   <div class="wrap">
-    <h2 class="head reveal">چند کار انتخابی</h2>
-    <p class="sec-note reveal">پروژه‌هایی که همین حالا روی سیستم‌های واقعی در حال استفاده‌اند؛ نشانگر را روی هر کارت بگیر.</p>
+    <h2 class="head reveal">نمونه‌کارها و محصولات</h2>
+    <p class="sec-note reveal">اسکرین‌شات‌های واقعی از نرم‌افزارها و ابزارهای SMPD روی ویندوز و کروم؛ نشانگر را روی هر کارت بگیر.</p>
 
-    <div class="vpn reveal">
-      <div class="vpn-shot"><img src="assets/vpn-client.jpg" alt="رابط کاربری برنامه smpdartworks VPN" loading="lazy"></div>
-      <div class="vpn-body">
-        <h3>smpd<em>artworks</em> VPN</h3>
-        <p>کلاینت ویندوز تک‌فایلی با ظاهری ترمینالی و سایبرپانک؛ دریافت خودکار کانفیگ‌های رایگان، فهرست زندهٔ سرورها، تست پینگ و لاگ رویداد.</p>
-        <div class="vpn-feats">VLESS / VMess / Shadowsocks <span>·</span> نقشهٔ سرورها <span>·</span> بدون نصب <span>·</span> بسته‌بندی PyInstaller</div>
-      </div>
+    <div class="showcase">
+      <article class="shot reveal">
+        <div class="shot-img"><img src="assets/win-matn-khan.webp" width="1000" height="534" alt="نرم‌افزار SMPD متن‌خوان" loading="lazy"></div>
+        <div class="shot-cap"><h3>SMPD متن‌خوان</h3><p>خوانندهٔ متن فارسی برای ویندوز با صدای طبیعی، کلید میانبر سراسری و پخش با راست‌کلیک؛ تک‌فایلی و بدون نصب.</p><span class="tag">اپلیکیشن ویندوز</span></div>
+      </article>
+      <article class="shot reveal">
+        <div class="shot-img"><img src="assets/vpn-client.webp" width="1100" height="614" alt="ابزار اتصال امن smpdartworks" loading="lazy"></div>
+        <div class="shot-cap"><h3>smpdartworks Connect</h3><p>ابزار تک‌فایلی ویندوز برای دریافت و مدیریت کانفیگ‌ها و اتصال امن؛ فهرست زندهٔ سرورها، تست پینگ و لاگ رویداد.</p><span class="tag">ابزار اتصال امن</span></div>
+      </article>
+      <article class="shot reveal">
+        <div class="shot-img"><img src="assets/ext-ipflag.webp" width="640" height="1147" alt="افزونهٔ کروم SMPDartWorks IP Flag" loading="lazy"></div>
+        <div class="shot-cap"><h3>افزونهٔ IP Flag</h3><p>افزونهٔ کروم برای نمایش سریع پرچم کشور و آدرس IP با کپی تک‌کلیک؛ طراحی مینیمال و مدرن.</p><span class="tag">افزونهٔ کروم</span></div>
+      </article>
     </div>
 
-    <div class="work-grid">
-      <article class="card reveal" tabindex="0">
-        <div class="visual"><svg viewBox="0 0 120 120" fill="none" stroke="#2ED3B7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="22" width="68" height="76" rx="10"/><path d="M40 44h40M40 58h40M40 72h26"/><path d="M84 72c6 0 6 10 0 10" stroke="#3E8BFF"/></svg></div>
-        <div class="meta">
-          <h3>SMPD متن‌خوان</h3>
-          <p>خوانندهٔ متن فارسی برای ویندوز با صدای طبیعی.</p>
-          <div class="kind">اپلیکیشن ویندوز</div>
-          <div class="more">کلید میانبر سراسری، پخش با راست‌کلیک، صدای زنانه و مردانه، تک‌فایلی و بدون نصب.</div>
-        </div>
-      </article>
-      <article class="card reveal" tabindex="0">
-        <div class="visual"><svg viewBox="0 0 140 120" fill="none" stroke="#3E8BFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 90V40M45 90V28M70 90V52M95 90V34M120 90V46"/><path d="M14 96h112" stroke="#2ED3B7"/><circle cx="45" cy="28" r="3.4" fill="#2ED3B7" stroke="none"/></svg></div>
-        <div class="meta">
-          <h3>کارت قیمت زنده</h3>
-          <p>ربات تلگرام و ایتا که نرخ ارز و سکه را منتشر می‌کند.</p>
-          <div class="kind">ربات + اتوماسیون داده</div>
-          <div class="more">دریافت خودکار نرخ از منبع معتبر، انتشار زمان‌بندی‌شده در کانال و به‌روزرسانی هر چند دقیقه.</div>
-        </div>
-      </article>
-      <article class="card reveal" tabindex="0">
-        <div class="visual"><svg viewBox="0 0 140 120" fill="none" stroke="#A86BFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 60l96-30-16 66-26-16-12 12-4-22z"/><path d="M62 64l30-22" stroke="#FF5FA2"/></svg></div>
-        <div class="meta">
-          <h3>ربات و کانال ایتا</h3>
-          <p>مدیریت خودکار کانال ایتا و انتشار محتوا.</p>
-          <div class="kind">خودکارسازی محتوا</div>
-          <div class="more">انتشار زمان‌بندی‌شده، پاسخ‌دهی، لاگ و پایش پایدار روی ویندوز.</div>
-        </div>
-      </article>
-      <article class="card reveal" tabindex="0">
-        <div class="visual"><svg viewBox="0 0 140 120" fill="none" stroke="#FF5FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="26" width="96" height="68" rx="8"/><path d="M38 82l20-24 14 16 12-14 16 22" stroke="#2ED3B7"/><circle cx="52" cy="46" r="7"/></svg></div>
-        <div class="meta">
-          <h3>طراحی و ادیت</h3>
-          <p>لوگو، بنر، پوستر و تیزر برای برندها.</p>
-          <div class="kind">گرافیک و ویدیو</div>
-          <div class="more">هویت بصری، کاور و پست شبکه‌های اجتماعی، ادیت ویدیو و موشن کوتاه.</div>
-        </div>
-      </article>
+    <div class="otherwrap reveal">
+      <span class="other-title">سایر کارها</span>
+      <div class="other-list">
+        <span class="other-item"><i></i>کارت قیمت زنده</span>
+        <span class="other-item"><i></i>ربات و کانال ایتا</span>
+        <span class="other-item"><i></i>طراحی و ادیت</span>
+        <span class="other-item more"><i></i>بیشتر به‌زودی</span>
+      </div>
     </div>
   </div>
 </section>
@@ -500,14 +612,8 @@
   <div class="wrap">
     <h2 class="head reveal">تازه‌ترین کارها در اینستاگرام</h2>
     <div class="ig-box reveal">
-      <div class="ig-txt">
-        <h3>دموی زنده در ریلزها</h3>
-        <p>ویدیوی برنامه‌ها، ادیت‌ها و آموزش‌ها را در پیج <b>@smpdartworks</b> ببین؛ برای سفارش، همین‌جا پیام بده.</p>
-      </div>
-      <a class="btn-ig" href="https://instagram.com/smpdartworks" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
-        فالو و دیدن ریلزها
-      </a>
+      <div class="ig-txt"><h3>دموی زنده در ریلزها</h3><p>ویدیوی برنامه‌ها، ادیت‌ها و آموزش‌ها را در پیج <b class="handle">@smpdartworks</b> ببین؛ برای سفارش، همین‌جا پیام بده.</p></div>
+      <a class="btn-ig" href="https://instagram.com/smpdartworks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>فالو و دیدن ریلزها</a>
     </div>
   </div>
 </section>
@@ -546,7 +652,7 @@
     <p class="reveal">مشاورهٔ اولیه رایگان است. همین الان پیام بده؛ طراحی، برنامه، محتوا یا آموزش.</p>
     <div class="cta-actions reveal">
       <a class="btn-primary" href="tel:+989333112155">تماس تلفنی</a>
-      <a class="btn-wa" href="https://wa.me/989333112155" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-1.3-.4-3.1-1.5-4.4-3.3-1-1.4-1.3-2.6-1.3-3.3 0-.6.4-1.4.9-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .5.4.7 1 1.2 1.7 1.6.3.1.4.1.6-.1l.5-.6c.2-.2.4-.1.6 0l1.7.9c.3.2.4.3.4.5 0 .2 0 .8-.2 1.2z"/></svg>واتساپ</a>
+      <a class="btn-wa" href="https://wa.me/989333112155" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg>واتساپ</a>
     </div>
   </div>
 </section>
@@ -561,35 +667,52 @@
         <p class="contact-sub">برای مشاورهٔ رایگان، سفارش ساخت برنامه، ادیت عکس و فیلم یا رزرو کلاس خصوصی تماس بگیر.</p>
       </div>
       <div class="channels">
-        <a class="chan" href="https://wa.me/989333112155" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-1.3-.4-3.1-1.5-4.4-3.3-1-1.4-1.3-2.6-1.3-3.3 0-.6.4-1.4.9-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .5.4.7 1 1.2 1.7 1.6.3.1.4.1.6-.1l.5-.6c.2-.2.4-.1.6 0l1.7.9c.3.2.4.3.4.5 0 .2 0 .8-.2 1.2z"/></svg>
-          <span class="cn">واتساپ</span><span class="ch">0933 311 2155</span>
-        </a>
-        <a class="chan" href="https://instagram.com/smpdartworks" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="var(--accent)" stroke="none"/></svg>
-          <span class="cn">اینستاگرام</span><span class="ch">@smpdartworks</span>
-        </a>
-        <a class="chan" href="https://t.me/smpdartworks" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5L3 12l5 2 2 6 3-4 5 4z"/></svg>
-          <span class="cn">تلگرام</span><span class="ch">@smpdartworks</span>
-        </a>
-        <a class="chan" href="https://eitaa.com/smpdartworks" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h16"/></svg>
-          <span class="cn">ایتا</span><span class="ch">@smpdartworks</span>
-        </a>
+        <a class="chan" href="https://wa.me/989333112155" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-1.3-.4-3.1-1.5-4.4-3.3-1-1.4-1.3-2.6-1.3-3.3 0-.6.4-1.4.9-1.8.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3 0 .5.4.7 1 1.2 1.7 1.6.3.1.4.1.6-.1l.5-.6c.2-.2.4-.1.6 0l1.7.9c.3.2.4.3.4.5 0 .2 0 .8-.2 1.2z"/></svg><span class="cn">واتساپ</span><span class="ch">0933 311 2155</span></a>
+        <a class="chan" href="https://instagram.com/smpdartworks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="var(--accent)" stroke="none"/></svg><span class="cn">اینستاگرام</span><span class="ch">@smpdartworks</span></a>
+        <a class="chan" href="https://t.me/smpdartworks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5L3 12l5 2 2 6 3-4 5 4z"/></svg><span class="cn">تلگرام</span><span class="ch">@smpdartworks</span></a>
+        <a class="chan" href="https://eitaa.com/smpdartworks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h16"/></svg><span class="cn">ایتا</span><span class="ch">@smpdartworks</span></a>
       </div>
     </div>
+
+    <form class="order reveal" id="orderForm" autocomplete="off">
+      <div class="of-title">سفارش سریع — در چند ثانیه به واتساپ بفرست</div>
+      <label>نام شما<input id="oName" type="text" placeholder="مثلاً مهدی" required></label>
+      <label>نوع کار
+        <select id="oType">
+          <option>ساخت اپلیکیشن / نرم‌افزار</option>
+          <option>طراحی و ادیت عکس و فیلم</option>
+          <option>فتوشاپ (لوگو/بنر/پوستر)</option>
+          <option>انیمیشن و موشن</option>
+          <option>موسیقی / پادکست / ریلز</option>
+          <option>ادمینی و مدیریت پیج</option>
+          <option>آموزش خصوصی</option>
+        </select>
+      </label>
+      <label style="grid-column:1/-1">توضیح کوتاه پروژه<textarea id="oDesc" rows="2" placeholder="چه چیزی می‌خواهی بسازی؟" style="font-family:inherit;font-size:.95rem;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;resize:vertical"></textarea></label>
+      <button class="btn-primary" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg>
+        ارسال سفارش در واتساپ
+      </button>
+    </form>
   </div>
 </section>
 
 <footer>
-  <div class="wrap foot">
-    <span><b>smpdartworks</b> · SMPD</span>
-    <span>طراحی، برنامه‌نویسی و آموزش · ۱۴۰۵</span>
+  <div class="wrap">
+    <a class="footbanner reveal" href="https://wa.me/989333112155" target="_blank" rel="noopener" aria-label="از ایده تا اجرا با smpdartworks — سفارش">
+      <img src="assets/footer-banner.webp" width="1600" height="192" alt="بنر smpdartworks — خدمات حرفه‌ای طراحی، برنامه‌نویسی و ادیت" loading="lazy">
+    </a>
+    <div class="foot">
+      <span><b>smpdartworks</b> · SMPD</span>
+      <span>طراحی، برنامه‌نویسی و آموزش · ۱۴۰۵</span>
+    </div>
   </div>
 </footer>
 
-<!-- mobile sticky action bar -->
+<a id="callfloat" href="tel:+989333112155" aria-label="تماس تلفنی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
+<button id="totop" aria-label="بازگشت به بالا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
 <div class="mobar" aria-label="دکمه‌های اقدام سریع">
   <a class="m-call" href="tel:+989333112155"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>تماس</a>
   <a class="m-wa" href="https://wa.me/989333112155" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg>واتساپ</a>
@@ -597,42 +720,177 @@
 </div>
 
 <script>
-  // theme (scheme + style) with persistence and auto hour
   var html=document.documentElement;
   var state={scheme:null,style:null};
   function hour(){try{return new Date().getHours()}catch(e){return 12}}
-  function load(){
-    state.scheme=localStorage.getItem('smpd-scheme')||((hour()>=6&&hour()<19)?'day':'night');
-    state.style=localStorage.getItem('smpd-style')||'boy';
-  }
+  function load(){state.scheme=localStorage.getItem('smpd-scheme')||((hour()>=6&&hour()<19)?'day':'night');state.style=localStorage.getItem('smpd-style')||'boy'}
   function mark(id,val){var g=document.getElementById(id);if(!g)return;[].forEach.call(g.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-val')===val)})}
-  function render(){
-    html.setAttribute('data-scheme',state.scheme);
-    html.setAttribute('data-style',state.style);
-    mark('seg-scheme',state.scheme);
-    mark('seg-style',state.style);
-  }
+  function render(){html.setAttribute('data-scheme',state.scheme);html.setAttribute('data-style',state.style);mark('seg-scheme',state.scheme);mark('seg-style',state.style)}
   function wire(id,key){var g=document.getElementById(id);if(!g)return;g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state[key]=b.getAttribute('data-val');try{localStorage.setItem('smpd-'+key,state[key])}catch(_){};render();})}
-  load(); render();
-  wire('seg-scheme','scheme'); wire('seg-style','style');
+  load();render();wire('seg-scheme','scheme');wire('seg-style','style');
 
-  // header scroll
   var hdr=document.getElementById('top');
-  addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>24)},{passive:true});
+  var prog=document.getElementById('progress');
+  var totop=document.getElementById('totop');
+  function onScroll(){
+    hdr.classList.toggle('scrolled',scrollY>24);
+    var h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    if(totop)totop.classList.toggle('show',scrollY>600);
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(totop)totop.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
 
-  // accordion
   [].forEach.call(document.querySelectorAll('.acc-head'),function(btn){
     btn.addEventListener('click',function(){
-      var item=btn.closest('.acc-item');
-      var open=item.classList.contains('open');
-      [].forEach.call(document.querySelectorAll('.acc-item'),function(i){i.classList.remove('open');i.querySelector('.acc-head').setAttribute('aria-expanded','false')});
+      var item=btn.closest('.acc-item');var acc=btn.closest('.acc');var open=item.classList.contains('open');
+      [].forEach.call(acc.querySelectorAll('.acc-item'),function(i){i.classList.remove('open');i.querySelector('.acc-head').setAttribute('aria-expanded','false')});
       if(!open){item.classList.add('open');btn.setAttribute('aria-expanded','true')}
     });
   });
 
-  // reveal
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // interactive terminal: any command -> call-to-action
+  (function(){
+    var inp=document.getElementById('cmd'),out=document.getElementById('toutput'),body=document.getElementById('termBody');
+    if(!inp||!out)return;
+    if(body)body.addEventListener('click',function(){inp.focus()});
+    function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+    function respond(v){
+      out.innerHTML='<div class="run">$ '+esc(v)+'</div>'+
+        '<div class="msg">💡 <b>حالا وقتشه!</b> با SMPD تماس بگیر و <b>برنامه‌نویسی نوین</b> رو یاد بگیر.<br>'+
+        '📞 <a href="tel:+989333112155">تماس</a> · <a href="https://wa.me/989333112155" target="_blank" rel="noopener">واتساپ</a> · <a href="https://instagram.com/smpdartworks" target="_blank" rel="noopener">اینستاگرام</a></div>';
+    }
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=inp.value.trim();if(v){respond(v);inp.value=''}}
+    });
+    inp.addEventListener('input',function(){if(!inp.value.trim())out.innerHTML=''});
+  })();
+
+  // duplicate marquee track for seamless loop
+  (function(){var t=document.getElementById('track');if(t)t.innerHTML+=t.innerHTML})();
+
+  // kinetic hero title (word-by-word)
+  (function(){
+    var h=document.getElementById('heroTitle'); if(!h)return;
+    var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    [].slice.call(h.childNodes).forEach(function(node){
+      if(node.nodeType===3){
+        var frag=document.createDocumentFragment();
+        node.textContent.split(/\s+/).filter(Boolean).forEach(function(word){
+          var s=document.createElement('span'); s.className='w'; s.textContent=word; frag.appendChild(s);
+          frag.appendChild(document.createTextNode(' '));
+        });
+        node.parentNode.replaceChild(frag,node);
+      } else if(node.nodeType===1){ node.classList.add('w'); }
+    });
+    var words=h.querySelectorAll('.w');
+    words.forEach(function(w,i){w.style.transitionDelay=(i*0.06)+'s'});
+    if(reduced){h.classList.add('in');return;}
+    requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('in')})});
+    setTimeout(function(){h.classList.add('in')},400);
+  })();
+
+  // stagger reveal within each container
+  (function(){
+    var seen=new WeakMap();
+    document.querySelectorAll('.reveal').forEach(function(el){
+      var p=el.parentElement; var idx=seen.get(p)||0; seen.set(p,idx+1);
+      el.style.transitionDelay=Math.min(idx*0.07,0.5)+'s';
+    });
+  })();
+
+  // count-up stats
+  (function(){
+    var nums=document.querySelectorAll('.stat .num');
+    function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]});}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return; io.unobserve(e.target);
+      var el=e.target, target=+el.getAttribute('data-count'), dur=1100, t0=null;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fa(target);return;}
+      function tick(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1);el.textContent=fa(Math.round(target*(0.5-Math.cos(p*Math.PI)/2)));if(p<1)requestAnimationFrame(tick);}
+      requestAnimationFrame(tick);
+    })},{threshold:.4});
+    nums.forEach(function(n){io.observe(n)});
+  })();
+
+  // 3d tilt on showcase + why cards (pointer only, no reduced-motion)
+  (function(){
+    if(!(matchMedia('(hover:hover) and (pointer:fine)').matches))return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    document.querySelectorAll('.shot,.gcard').forEach(function(card){
+      card.classList.add('tilt');
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect();
+        var px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+        card.style.setProperty('--ry',(px*7)+'deg');
+        card.style.setProperty('--rx',(-py*7)+'deg');
+      });
+      card.addEventListener('pointerleave',function(){card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')});
+    });
+  })();
+
+  // quick order form -> whatsapp deep link with prefilled text
+  (function(){
+    var f=document.getElementById('orderForm'); if(!f)return;
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=(document.getElementById('oName').value||'').trim();
+      var type=document.getElementById('oType').value;
+      var desc=(document.getElementById('oDesc').value||'').trim();
+      var msg='سلام SMPD 👋\n';
+      if(name)msg+='من '+name+' هستم.\n';
+      msg+='نوع کار: '+type+'\n';
+      if(desc)msg+='توضیح: '+desc+'\n';
+      msg+='از سایت smpdartworks می‌خوام سفارش بدم.';
+      window.open('https://wa.me/989333112155?text='+encodeURIComponent(msg),'_blank','noopener');
+    });
+  })();
+
+  // custom cursor + comet trail (desktop only, light, respects reduced-motion)
+  (function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!(matchMedia('(hover:hover) and (pointer:fine)').matches))return;
+    var cv=document.getElementById('cursorfx'); if(!cv||!cv.getContext)return;
+    var ctx=cv.getContext('2d'); html.classList.add('fx');
+    var dpr=Math.min(window.devicePixelRatio||1,1.5),W=0,H=0;
+    function size(){W=innerWidth;H=innerHeight;cv.width=Math.floor(W*dpr);cv.height=Math.floor(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+    size(); addEventListener('resize',size);
+    var mx=W/2,my=H/2,rx=mx,ry=my,accent='#2ED3B7',frame=0,cs=1.7,ct=1.7;
+    function refresh(){var a=getComputedStyle(html).getPropertyValue('--accent');accent=(a&&a.trim())||'#2ED3B7'}
+    refresh();
+    addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+    addEventListener('pointerover',function(e){
+      var t=e.target.closest('a,button,.acc-head,.app,.card,.shot,[role=link],select,.seg button');
+      var input=e.target.closest('input,textarea');
+      ct=(input)?1.7:(t?2.4:1.7);
+    },{passive:true});
+    var running=true;
+    document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running)requestAnimationFrame(loop)});
+    function loop(){
+      if(!running)return;
+      frame++; if(frame%20===0)refresh();
+      ctx.clearRect(0,0,W,H);
+      rx+=(mx-rx)*0.2; ry+=(my-ry)*0.2; cs+=(ct-cs)*0.18;
+      // lagging crystal diamond
+      ctx.save();ctx.translate(rx,ry);ctx.rotate(frame*0.02);ctx.globalAlpha=0.45;ctx.fillStyle=accent;
+      ctx.scale(cs/1.7,cs/1.7);
+      ctx.beginPath();ctx.moveTo(0,-11);ctx.lineTo(7.5,0);ctx.lineTo(0,11);ctx.lineTo(-7.5,0);ctx.closePath();ctx.fill();ctx.restore();ctx.globalAlpha=1;
+      // sharp crystalline pointer (larger, no trail)
+      ctx.save();ctx.translate(mx,my);ctx.scale(cs,cs);
+      ctx.shadowColor=accent;ctx.shadowBlur=16;
+      var g=ctx.createLinearGradient(0,0,12,19);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.5,accent);g.addColorStop(1,accent);
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,17);ctx.lineTo(4.2,12.8);ctx.lineTo(7,19);ctx.lineTo(9.2,18);ctx.lineTo(6.4,11.8);ctx.lineTo(12,11.8);ctx.closePath();
+      ctx.fillStyle=g;ctx.fill();
+      ctx.shadowBlur=0;ctx.lineWidth=1;ctx.strokeStyle=accent;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,17);ctx.lineTo(6.4,11.8);ctx.lineTo(12,11.8);ctx.closePath();ctx.fillStyle='rgba(255,255,255,.22)';ctx.fill();
+      ctx.restore();ctx.globalAlpha=1;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
 </script>
 </body>
 </html>
