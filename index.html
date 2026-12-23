@@ -15,13 +15,14 @@
 <meta property="og:image" content="https://vqu5w3ge.qwenwork.page/assets/footer-banner.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="smpdartworks | SMPD" />
-<meta name="twitter:description" content="یک نفر، هر چیزی که پروژه‌ات لازم دارد: طراحی، برنامه‌نویسی، انیمیشن، AI و آموزش." />
+<meta name="twitter:description" content="تیم دونفرهٔ هماهنگ smpdartworks و smpdsmart: طراحی، برنامه‌نویسی، انیمیشن، AI و آموزش — پروژه قوی‌تر و سریع‌تر." />
 <meta name="twitter:image" content="https://vqu5w3ge.qwenwork.page/assets/footer-banner.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Morabba:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
-  :root{ --maxw:1180px; --ease:cubic-bezier(.22,1,.36,1); --r:18px; --display:"Morabba","Vazirmatn",system-ui,sans-serif; }
+  :root{ --maxw:1180px; --ease:cubic-bezier(.22,1,.36,1); --r:18px; --display:"Harmattan","Vazirmatn",system-ui,sans-serif; }
+  @font-face{font-family:"Harmattan";src:url("assets/fonts/harmattan.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
   [data-scheme="night"]{
     --bg:#070B16; --bg-2:#0B1120; --surface:#121A2E; --surface-2:#182138;
     --line:rgba(255,255,255,.10); --text:#F4F7FD; --muted:#93A2C4;
@@ -266,7 +267,67 @@
   .mobar .m-wa{background:#25D366;color:#04231a}
   .mobar .m-order{background:var(--surface);border:1px solid var(--line);color:var(--text)}
   .mobar svg{width:18px;height:18px}
-  @media(max-width:720px){.mobar{display:grid}body{padding-bottom:74px}.hero .wrap{grid-template-columns:1fr}.term{order:-1}}
+
+  /* mobile menu button + navigation drawer */
+  .menu-btn{display:none;align-items:center;justify-content:center;width:46px;height:46px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+  .menu-btn svg{width:24px;height:24px}
+  @media(max-width:1080px){.menu-btn{display:inline-flex}.nav-cta{display:none}}
+  .drawer{position:fixed;inset:0;z-index:96;display:flex;flex-direction:column;padding:92px clamp(20px,6vw,40px) 28px;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+  body.menu-open .drawer{opacity:1;visibility:visible;transform:none}
+  .drawer .dnav{display:flex;flex-direction:column}
+  .drawer .dnav a{font-size:1.5rem;font-weight:800;padding:18px 4px;border-bottom:1px solid var(--line);color:var(--text);display:flex;align-items:center;gap:12px}
+  .drawer .dnav a span{margin-inline-start:auto;color:var(--muted);font-size:1.1rem}
+  .drawer .d-switches{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .drawer .d-cta{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+  .drawer .d-cta .btn-primary,.drawer .d-cta .btn-wa{justify-content:center;width:100%}
+  .drawer .close{position:absolute;top:18px;inset-inline-end:18px;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .drawer .close svg{width:24px;height:24px}
+
+  /* mobile-native hero */
+  @media(max-width:720px){
+    .mobar{display:grid}
+    body{padding-bottom:74px}
+    .hero{min-height:auto;padding-top:92px;padding-bottom:38px}
+    .hero .wrap{grid-template-columns:1fr;gap:22px}
+    .term{order:0;margin-top:6px}
+    .hero-actions{flex-direction:column;align-items:stretch;gap:12px}
+    .hero-actions .btn-primary,.hero-actions .btn-wa{width:100%;justify-content:center}
+    .hero p.lead{font-size:1.05rem;line-height:1.8}
+    h1.display{font-size:clamp(2rem,9vw,2.9rem)}
+    h2.head{font-size:clamp(1.5rem,7vw,2rem)}
+    section{padding-block:clamp(40px,9vw,60px)}
+    .wrap{padding-inline:18px}
+    .ig-box,.train,.contact-box,.vpn{border-radius:20px}
+    .apps-grid{gap:12px}
+    .app{padding:15px}
+  }
+
+  /* mobile refinements: terminal card, marquee, text size/layout */
+  @media(max-width:720px){
+    /* terminal card -> compact, calm, fits thumb reach */
+    .term{border-radius:16px;animation:none;box-shadow:0 16px 40px rgba(0,0,0,calc(var(--glow)*.35))}
+    .term-bar{padding:9px 13px;gap:7px}
+    .term-bar i{width:10px;height:10px}
+    .term-bar span{font-size:.72rem}
+    .term-body{padding:14px 14px 18px;font-size:.82rem;line-height:1.7}
+    .term-body .tline{gap:6px}
+    .term-body .out{word-break:break-word}
+    /* marquee -> smaller chips, faster, less vertical bulk */
+    #marq{padding-block:15px}
+    .chip{font-size:.85rem;padding:7px 14px;margin-inline-end:10px}
+    .track{animation-duration:20s}
+    /* text size + layout rhythm */
+    .hero p.lead{margin-top:16px;font-size:1rem;line-height:1.78}
+    h1.display{font-size:clamp(1.95rem,8.2vw,2.55rem);line-height:1.14;max-width:16ch}
+    h2.head{font-size:clamp(1.42rem,6.3vw,1.85rem);line-height:1.22}
+    .sec-note{margin-top:12px;font-size:1rem;line-height:1.8}
+    .sub{font-size:clamp(1.2rem,5.2vw,1.55rem)}
+    .shot-cap{padding:16px 18px 20px}
+    .shot-cap h3{font-size:1.1rem}
+    .shot-cap p{font-size:.95rem;line-height:1.7}
+    .acc-inner{font-size:1rem;line-height:1.85}
+    #cta p{font-size:1.02rem;line-height:1.8}
+  }
 
   /* bidi-safe handle */
   .handle{unicode-bidi:isolate;direction:ltr;display:inline-block}
@@ -379,6 +440,21 @@
   .hero-person img{width:70px;height:70px;border-radius:50%;object-fit:cover;flex:none;border:2px solid color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 30%,transparent)}
   .hero-person .hp-name{font-weight:800;font-size:1.05rem}
   .hero-person .hp-role{color:var(--muted);font-size:.92rem}
+  .hp-avatars{display:flex;align-items:center;flex:none}
+  .hp-avatars img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 30%,transparent);background:var(--surface-2)}
+  .hp-avatars img+img{margin-inline-start:-14px}
+  .hp-and{color:var(--accent);font-weight:700;margin:0 5px;font-size:.9em}
+  /* mobile: declutter header (theme controls live in the menu drawer) + compact apps */
+  @media(max-width:720px){ header .switches{display:none} }
+  @media(max-width:620px){
+    .apps-grid{gap:10px}
+    .app{padding:13px;gap:10px;border-radius:14px}
+    .app-ico{width:44px;height:44px;border-radius:11px}
+    .app-name{font-size:.92rem}
+    .app-cat{font-size:.8rem;margin-top:2px}
+    .app-stores{gap:6px}
+    .store{font-size:.8rem;padding:8px 4px}
+  }
 
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
@@ -418,9 +494,36 @@
       </div>
     </div>
     <a class="nav-cta" href="tel:+989333112155">مشاورهٔ رایگان</a>
+    <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   </div>
 </header>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="فهرست">
+  <button class="close" id="menuClose" aria-label="بستن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav class="dnav">
+    <a href="#services">خدمات <span>←</span></a>
+    <a href="#apps">اپلیکیشن‌ها <span>←</span></a>
+    <a href="#work">نمونه‌کار <span>←</span></a>
+    <a href="#training">آموزش <span>←</span></a>
+    <a href="#contact">تماس <span>←</span></a>
+  </nav>
+  <div class="d-switches">
+    <div class="seg" id="seg-scheme-m" role="group" aria-label="روشن یا تاریک">
+      <button data-val="day" aria-label="روز">☀ روز</button>
+      <button data-val="night" aria-label="شب">🌙 شب</button>
+    </div>
+    <div class="seg" id="seg-style-m" role="group" aria-label="رنگ‌بندی">
+      <button data-val="girl" aria-label="دخترونه">♥ دخترونه</button>
+      <button data-val="boy" aria-label="پسرونه">◄ پسرونه</button>
+    </div>
+  </div>
+  <div class="d-cta">
+    <a class="btn-primary" href="tel:+989333112155">تماس و مشاورهٔ رایگان</a>
+    <a class="btn-wa" href="https://wa.me/989333112155" target="_blank" rel="noopener">پیام در واتساپ</a>
+  </div>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -429,7 +532,7 @@
   <div class="wrap">
     <div>
       <h1 class="display" id="heroTitle">ایده‌ات را به <em>محصول</em> واقعی تبدیل می‌کنم</h1>
-      <p class="lead">طراحی و ادیت، برنامه‌نویسی، انیمیشن، هوش مصنوعی و آموزش خصوصی؛ همه زیر برند <b>smpdartworks</b>. یک نفر، هر چیزی که پروژه‌ات لازم دارد.</p>
+      <p class="lead">طراحی و ادیت، برنامه‌نویسی، انیمیشن، هوش مصنوعی و آموزش خصوصی؛ همه زیر برند <b>smpdartworks</b>. تیمی دونفره و کاملاً هماهنگ، هر چیزی که پروژه‌ات لازم دارد.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="#contact">شروع پروژه و مشاورهٔ رایگان
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
@@ -440,15 +543,18 @@
         </a>
       </div>
       <div class="hero-person">
-        <img src="assets/profile.webp" width="70" height="70" alt="تصویر SMPD">
-        <div><div class="hp-name">SMPD</div><div class="hp-role">مدیریت و اجرای همهٔ کارها با خودم · با تیم کمکی</div></div>
+        <div class="hp-avatars">
+          <img src="assets/profile.webp" width="56" height="56" alt="تصویر smpdartworks">
+          <img src="assets/son.webp" width="56" height="56" alt="تصویر smpdsmart">
+        </div>
+        <div><div class="hp-name">smpdartworks<span class="hp-and">+</span>smpdsmart</div><div class="hp-role">تیم دونفرهٔ هماهنگ؛ پروژه قوی‌تر و سریع‌تر پیش می‌رود.</div></div>
       </div>
     </div>
     <div class="term" aria-hidden="true">
       <div class="term-bar"><i class="dot1"></i><i class="dot2"></i><i class="dot3"></i><span>@smpdartworks — bash</span></div>
       <div class="term-body" id="termBody">
         <div class="tline"><span class="p handle">@smpdartworks:~$</span> <span class="cmd">whoami</span></div>
-        <div class="out">SMPD · smpdartworks · <b>طراحی، برنامه‌نویسی، انیمیشن، AI، موسیقی، ادمینی</b></div>
+        <div class="out">smpdartworks · smpdsmart · <b>تیم دونفرهٔ هماهنگ — طراحی، برنامه‌نویسی، انیمیشن، AI، موسیقی، ادمینی</b></div>
         <div class="tline"><span class="p handle">@smpdartworks:~$</span> <input id="cmd" class="cmd-input" type="text" placeholder="یک دستور بنویس و Enter بزن…" autocomplete="off" spellcheck="false" aria-label="ورودی ترمینال"></div>
         <div id="toutput" class="toutput" aria-live="polite"></div>
       </div>
@@ -485,9 +591,9 @@
 <!-- WHY -->
 <section id="why">
   <div class="wrap">
-    <h2 class="head reveal">چرا سفارش به SMPD؟</h2>
+    <h2 class="head reveal">چرا سفارش به smpdartworks؟</h2>
     <div class="why-grid">
-      <div class="gcard reveal"><div class="n">۰۱</div><h3>یک نفر، همه‌کاره</h3><p>از طراحی و ادیت تا برنامه‌نویسی و انیمیشن؛ مدیریت و هماهنگی همهٔ کارها با خودم و در صورت نیاز با تیم کمکی.</p></div>
+      <div class="gcard reveal"><div class="n">۰۱</div><h3>تیم دونفره، هماهنگ</h3><p>پشت هر پروژه، تیم دونفرهٔ ما — <b>smpdartworks</b> و <b>smpdsmart</b> — کاملاً هماهنگ کار می‌کند؛ نتیجه قوی‌تر و سریع‌تر. برای کارهای سنگین‌تر از دوستان‌مان هم کمک می‌گیریم.</p></div>
       <div class="gcard reveal"><div class="n">۰۲</div><h3>خروجی واقعی</h3><p>اپ و ابزاری که همین حالا روی گوشی و ویندوز در حال استفاده است.</p></div>
       <div class="gcard reveal"><div class="n">۰۳</div><h3>سرعت و پشتیبانی</h3><p>تحویل مرحله‌به‌مرحله، پاسخ‌گویی در واتساپ و همراهی بعد از تحویل.</p></div>
       <div class="gcard reveal"><div class="n">۰۴</div><h3>آموزش هم داری</h3><p>اگر خودت می‌خواهی بسازی، کلاس خصوصی در قم و کاشان برگزار می‌کنم.</p></div>
@@ -569,7 +675,7 @@
       </div>
       <div class="acc-item">
         <button class="acc-head" aria-expanded="false"><span class="em">🎓</span><span class="ttl">کلاس‌های آموزش چطور برگزار می‌شود؟</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="acc-panel"><div><div class="acc-inner">آموزش خصوصی و پروژه‌محور، حضوری در قم و کاشان و شهرهای اطراف. سرفصل و زمان‌بندی بر اساس سطح شما تنظیم می‌شود.</div></div></div>
+        <div class="acc-panel"><div><div class="acc-inner">آموزش خصوصی و پروژه‌محور؛ اول به‌صورت <b>مجازی (آنلاین)</b> برای سراسر ایران و جهان، و حضوری فقط در قم، کاشان و شهرهای اطراف. سرفصل و زمان‌بندی بر اساس سطح شما تنظیم می‌شود.</div></div></div>
       </div>
       <div class="acc-item">
         <button class="acc-head" aria-expanded="false"><span class="em">💬</span><span class="ttl">چطور سفارش بدهم؟</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -734,7 +840,7 @@
       <img src="assets/footer-banner.webp" width="1600" height="192" alt="بنر smpdartworks — آموزش مجازی، طراحی و ادیت، برنامه‌نویسی و ساخت اپلیکیشن؛ ایده‌ات را به واقعیت تبدیل کن" loading="lazy">
     </a>
     <div class="foot">
-      <span><b>smpdartworks</b> · SMPD</span>
+      <span><b>smpdartworks</b> + <b>smpdsmart</b> · تیم دونفره</span>
       <span>طراحی، برنامه‌نویسی و آموزش · ۱۴۰۵</span>
     </div>
   </div>
@@ -756,9 +862,20 @@
   function hour(){try{return new Date().getHours()}catch(e){return 12}}
   function load(){state.scheme=localStorage.getItem('smpd-scheme')||((hour()>=6&&hour()<19)?'day':'night');state.style=localStorage.getItem('smpd-style')||'boy'}
   function mark(id,val){var g=document.getElementById(id);if(!g)return;[].forEach.call(g.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-val')===val)})}
-  function render(){html.setAttribute('data-scheme',state.scheme);html.setAttribute('data-style',state.style);mark('seg-scheme',state.scheme);mark('seg-style',state.style)}
+  function render(){html.setAttribute('data-scheme',state.scheme);html.setAttribute('data-style',state.style);mark('seg-scheme',state.scheme);mark('seg-style',state.style);mark('seg-scheme-m',state.scheme);mark('seg-style-m',state.style)}
   function wire(id,key){var g=document.getElementById(id);if(!g)return;g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state[key]=b.getAttribute('data-val');try{localStorage.setItem('smpd-'+key,state[key])}catch(_){};render();})}
-  load();render();wire('seg-scheme','scheme');wire('seg-style','style');
+  load();render();wire('seg-scheme','scheme');wire('seg-style','style');wire('seg-scheme-m','scheme');wire('seg-style-m','style');
+
+  // mobile nav drawer
+  (function(){
+    var mb=document.getElementById('menuBtn'),dr=document.getElementById('drawer'),cl=document.getElementById('menuClose');
+    if(!mb||!dr)return;
+    function set(open){document.body.classList.toggle('menu-open',open);mb.setAttribute('aria-expanded',open?'true':'false');mb.setAttribute('aria-label',open?'بستن منو':'باز کردن منو');document.body.style.overflow=open?'hidden':''}
+    mb.addEventListener('click',function(){set(!document.body.classList.contains('menu-open'))});
+    if(cl)cl.addEventListener('click',function(){set(false)});
+    dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+    addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  })();
 
   var hdr=document.getElementById('top');
   var prog=document.getElementById('progress');
@@ -791,7 +908,7 @@
     function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
     function respond(v){
       out.innerHTML='<div class="run">$ '+esc(v)+'</div>'+
-        '<div class="msg">💡 <b>حالا وقتشه!</b> با SMPD تماس بگیر و <b>برنامه‌نویسی نوین</b> رو یاد بگیر.<br>'+
+        '<div class="msg">💡 <b>حالا وقتشه!</b> با smpdartworks تماس بگیر و <b>برنامه‌نویسی نوین</b> رو یاد بگیر.<br>'+
         '📞 <a href="tel:+989333112155">تماس</a> · <a href="https://wa.me/989333112155" target="_blank" rel="noopener">واتساپ</a> · <a href="https://instagram.com/smpdartworks" target="_blank" rel="noopener">اینستاگرام</a></div>';
     }
     inp.addEventListener('keydown',function(e){
@@ -876,7 +993,7 @@
       var name=(document.getElementById('oName').value||'').trim();
       var type=document.getElementById('oType').value;
       var desc=(document.getElementById('oDesc').value||'').trim();
-      var msg='سلام SMPD 👋\n';
+      var msg='سلام smpdartworks 👋\n';
       if(name)msg+='من '+name+' هستم.\n';
       msg+='نوع کار: '+type+'\n';
       if(desc)msg+='توضیح: '+desc+'\n';
